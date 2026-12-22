@@ -2,6 +2,7 @@
 
 Questo documento raccoglie esclusivamente le regole e le convenzioni presenti nei materiali allegati al progetto:
 - `docs/specifiche/specifiche_progetto.pdf` (17 slide)
+- `docs/specifiche/faq.md` (FAQ ufficiali del corso)
 - `docs/slide/guida_corso_tecnologie_web.pdf` (19 pagine)
 - Standard di riferimento indicato: HTML Living Standard (`https://html.spec.whatwg.org/multipage/`)
 
@@ -11,9 +12,12 @@ Questo documento raccoglie esclusivamente le regole e le convenzioni presenti ne
 
 ## 1. Architettura, stack e organizzazione
 - **Server**: obbligatorio **solo PHP**, senza framework di altri linguaggi (no Node.js, ASP.NET, Java). Framework PHP consentito ma sconsigliato se non già conosciuto (`specifiche_progetto.pdf`, slide 4, 12, 13).
-- **Client**: obbligatorio **JavaScript + Vue.js** (no React, no Angular) (`specifiche_progetto.pdf`, slide 4, 13).
+- **Client**: obbligatorio **JavaScript + Vue.js** (no React, no Angular) (`specifiche_progetto.pdf`, slide 4, 13) e **Vue Router obbligatorio** (`faq.md`, sezione *Vue*).
+- **Librerie JS di supporto**: ammesse librerie di supporto (es. icone) oltre a Vue e al framework CSS (`faq.md`, sezione *Librerie JavaScript di supporto*).
 - **CSS**: **Tailwind** (consigliato) o altri framework CSS come Foundation, Skeleton, Bootstrap (`specifiche_progetto.pdf`, slide 4, 13).
-- **Ruoli minimi**: *Utente gestore del servizio* e *Utenti fruitori del servizio* (`specifiche_progetto.pdf`, slide 3).
+- **Ruoli minimi e account**: *Utente gestore del servizio* e *Utenti fruitori del servizio* (`specifiche_progetto.pdf`, slide 3). La registrazione non è richiesta: sono sufficienti account di prova precaricati per ogni ruolo (`faq.md`, sezione *Funzionalità*).
+- **Design e consegna mockup**: relazione di design in Markdown o PDF; i mockup vanno consegnati a parte come immagini o PDF (`specifiche_progetto.pdf`, slide 11; `faq.md`, sezione *Design della relazione e mockup*).
+- **Verifica accessibilità**: conformità **WCAG 2.1 livello AA** verificata tramite **MAUVE++** (estensione browser sul DOM generato o DOM incollato nel validatore) (`faq.md`, sezione *Accessibilità*).
 - **Stessa origine e avvio locale**: servire frontend e API PHP dalla stessa origine (es. `php -S 127.0.0.1:8000`) (`guida_corso_tecnologie_web.pdf`, pp. 9, 14).
 - **Organizzazione file negli esempi della guida**: l'esempio minimo usa `index.html`, `stile.css` nella root e `api/corsi.php` in `api/` (`guida_corso_tecnologie_web.pdf`, pp. 3, 14, 18).
 

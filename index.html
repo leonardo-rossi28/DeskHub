@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerca spazi — Campus Space Cesena</title>
+  <meta name="description" content="Trova e prenota aule studio, aule libere e posti in biblioteca nel Campus di Cesena.">
+
+  <!-- Tailwind CSS via CDN (consigliato dalle specifiche del corso) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Foglio di stile locale per accessibilità (focus visibile, skip link, base) -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="bg-[#F4F5EE] text-[#141B2D] antialiased min-h-screen">
+  <!-- Contenitore montato da Vue 3 -->
+  <div id="app" v-cloak>
+    <!-- Skip link per navigazione rapida da tastiera (WCAG 2.1 AA) -->
+    <a href="#contenuto-principale" class="skip-link">Salta al contenuto principale</a>
+
+    <!-- Intestazione (Mobile First + barra navigazione Desktop) -->
+    <app-header :utente="utenteCorrente"></app-header>
+
+    <!-- Area principale: il focus viene spostato qui al cambio rotta -->
+    <main id="contenuto-principale" tabindex="-1" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-24 md:pt-6 md:pb-12 focus:outline-none">
+      <router-view :utente="utenteCorrente"></router-view>
+    </main>
+
+    <!-- Barra di navigazione fissa in basso su mobile -->
+    <mobile-nav :utente="utenteCorrente"></mobile-nav>
+  </div>
+
+  <!-- Vue 3 e Vue Router 4 globali via CDN (come da guida del corso, pp. 11 e 17) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+
+  <!-- Entry point applicativo modulare (ES Modules nativi del browser) -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
